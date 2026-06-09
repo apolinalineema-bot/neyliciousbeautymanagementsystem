@@ -1,0 +1,28 @@
+// AJAX examples for Neylicious Beauty Cosmetic System.
+// Include this code in a JavaScript file when your PHP server is running.
+
+async function loadProductsFromPhp() {
+    const response = await fetch("products.php");
+    if (!response.ok) {
+        throw new Error("Unable to load products");
+    }
+    return response.json();
+}
+
+async function sendAppointment(formElement) {
+    const response = await fetch("appointments.php", {
+        method: "POST",
+        body: new FormData(formElement),
+    });
+
+    return response.ok;
+}
+
+async function sendOrder(formElement) {
+    const response = await fetch("orders.php", {
+        method: "POST",
+        body: new FormData(formElement),
+    });
+
+    return response.ok;
+}
